@@ -2,6 +2,7 @@ import './globals.css';
 import Link from 'next/link';
 import { SITE_NAME, SITE_TAGLINE, SECTIONS, siteUrl } from '@/lib/config';
 import { todayLong } from '@/lib/util';
+import NavLinks from '@/components/NavLinks';
 
 export const metadata = {
   metadataBase: new URL(siteUrl('/')),
@@ -46,12 +47,7 @@ export default function RootLayout({ children }) {
 
         <nav className="mainnav" aria-label="Sections">
           <div className="wrap">
-            {SECTIONS.map((s) => (
-              <Link key={s.slug} href={`/section/${s.slug}`} style={s.slug === 'opinion' ? { color: 'var(--accent)' } : undefined}>
-                {s.name}
-              </Link>
-            ))}
-            <Link href="/writers">Writers</Link>
+            <NavLinks sections={SECTIONS} />
           </div>
         </nav>
 
