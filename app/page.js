@@ -13,12 +13,16 @@ export default async function Home() {
     return (
       <main className="page wrap stack">
         <section className="narrow" style={{ textAlign: 'center', padding: '40px 0' }}>
-          <div className="kicker">Launching soon</div>
+          <div className="kicker">Now open for submissions</div>
           <h1 className="serif" style={{ fontSize: 40, margin: '10px 0 14px' }}>India&apos;s policies, argued by the people who&apos;ll live with them.</h1>
           <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--text)', margin: '0 0 24px' }}>
-            Voices of Young Policy Makers India publishes opinion and analysis on politics and policy from writers aged 30 and under. Our first pieces are being edited now.
+            Voices of Young Policy Makers India publishes opinion and analysis on politics and policy from writers aged 30 and
+            under. Be among the first young voices published here.
           </p>
-          <Link href="/submit" className="btn btn-accent">Be one of our first writers</Link>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link href="/submit" className="btn btn-accent">Submit your piece</Link>
+            <Link href="/guidelines" className="btn btn-light">Read the guidelines</Link>
+          </div>
         </section>
         <WriteCTA />
         <MemberBoxes />
