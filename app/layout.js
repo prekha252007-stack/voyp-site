@@ -8,6 +8,7 @@ export const metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: "India's platform for young voices on policy. Every writer is 30 or under.",
   openGraph: { siteName: SITE_NAME, type: 'website', images: ['/logo.png'] },
+  verification: { google: 'qhbA7lW0Nk3nCeXRg-zHWHXFCNboDxT3blAWs8XR1us' },
 };
 
 export default function RootLayout({ children }) {
