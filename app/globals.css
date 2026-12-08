@@ -205,3 +205,21 @@ table.list th { font-size: 12px; text-transform: uppercase; letter-spacing: .6px
   footer.site .top { padding-top: 28px; padding-bottom: 28px; gap: 28px; }
   footer.site .cols { gap: 32px; }
 }
+
+/* Scrollbars: slim, rounded, no grey track (feels like an overlay scrollbar) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 20, 20, 0.28);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(20, 20, 20, 0.5); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Browsers without the -webkit- styling (Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  html, textarea, .tablewrap { scrollbar-width: thin; scrollbar-color: rgba(20, 20, 20, 0.3) transparent; }
+}
+/* Section menu: scrolls sideways on phones, no visible bar */
+.mainnav .wrap::-webkit-scrollbar { display: none; }
