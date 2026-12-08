@@ -203,7 +203,7 @@ export default function SubmitForm({ sections }) {
 
       <label className="check">
         <input type="checkbox" name="agree" required />
-        <span>I confirm this is my original work, the facts are accurate to the best of my knowledge, it does not defame anyone, and I give Voices of Young Policymakers permission to edit and publish it. I keep my copyright. *</span>
+        <span>I confirm this is my original work, the facts are accurate to the best of my knowledge, it does not defame anyone, and I give Voices of Young Policy Makers India permission to edit and publish it. I keep my copyright. *</span>
       </label>
 
       <button className="btn btn-accent" disabled={busy} style={{ marginTop: 8 }}>{busy ? 'Sending…' : 'Submit my piece'}</button>

@@ -11,7 +11,7 @@ export default async function WritersPage() {
     <main className="page wrap">
       <div className="pagehead">
         <h1>Our writers</h1>
-        <p>Every writer on Voices of Young Policymakers is 30 or under.</p>
+        <p>Every writer on Voices of Young Policy Makers India is 30 or under.</p>
       </div>
       {writers.length ? (
         <div className="ogrid">

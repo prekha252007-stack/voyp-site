@@ -1,4 +1,4 @@
-# Voices of Young Policymakers — getting the site live
+# Voices of Young Policy Makers India — getting the site live
 
 Total cost: only the domain (about ₹658/year for .in). Everything else is on free plans.
 Time: about 45 minutes. Each step works from a phone browser; a laptop is easier for step 3.

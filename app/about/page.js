@@ -11,9 +11,9 @@ export default function About() {
         <p>Young people shouldn&apos;t have to wait for a seat at the table before they can contribute to the conversation.</p>
       </div>
 
-      <h2>Why Voices of Young Policymakers?</h2>
+      <h2>Why Voices of Young Policy Makers India?</h2>
       <p>
-        I started Voices of Young Policymakers with a simple thought: why should young people have to wait until they are
+        I started Voices of Young Policy Makers India with a simple thought: why should young people have to wait until they are
         established professionals, academics or policymakers before their perspectives are taken seriously?
       </p>
       <p>
@@ -45,8 +45,10 @@ export default function About() {
           <span className="meta"> · Founder</span>
           <p>
             19-year-old third-year MBBS student at Government Cuddalore Medical College, affiliated to The Tamil Nadu
-            Dr. M.G.R. Medical University. Rekha also writes <em>Unveiled Records of Medicine</em>, a Substack newsletter
-            exploring medicine, ethics and life in medical school.
+            Dr. M.G.R. Medical University. Rekha is also the founder of <em>Unveiled Records of Medicine</em>, a Substack
+            newsletter and a space for stories medicine often leaves untold: forgotten histories, ethical questions,
+            scientific controversies, institutional failures and the people behind them. Because medicine is, after all,
+            about people.
           </p>
         </div>
       </div>

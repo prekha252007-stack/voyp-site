@@ -68,7 +68,7 @@ export async function sendMessage(formData) {
       `Hi ${p.writer.name},\n\nOur editors have an update on "${p.title}".\n\n` +
       (newStatus ? `Status: ${STATUS_LABELS[newStatus]}\n\n` : '') +
       (body ? `${body}\n\n` : '') +
-      `View the conversation and reply here:\n${statusLink(p)}\n\n— Editorial team, Voices of Young Policymakers`,
+      `View the conversation and reply here:\n${statusLink(p)}\n\n— Editorial team, Voices of Young Policy Makers India`,
   });
   revalidatePath(`/admin/${id}`);
   redirect(`/admin/${id}?sent=1`);
@@ -112,7 +112,7 @@ export async function publish(formData) {
     to: p.writer.email,
     replyTo: EDITOR_EMAIL(),
     subject: 'Your piece is live!',
-    text: `Hi ${p.writer.name},\n\n"${p.title}" is now published:\n${link}\n\nShare it with your friends. Thank you for writing with us!\n\n— Editorial team, Voices of Young Policymakers`,
+    text: `Hi ${p.writer.name},\n\n"${p.title}" is now published:\n${link}\n\nShare it with your friends. Thank you for writing with us!\n\n— Editorial team, Voices of Young Policy Makers India`,
   });
   refreshPublic(slug, p.writer.slug);
   redirect(`/admin/${id}?published=1`);

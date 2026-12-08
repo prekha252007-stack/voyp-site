@@ -1,4 +1,4 @@
-# Voices of Young Policymakers
+# Voices of Young Policy Makers India
 
 News-style publishing platform for writers aged 30 and under.
 

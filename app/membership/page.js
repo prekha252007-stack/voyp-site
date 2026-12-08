@@ -7,7 +7,7 @@ export default function Membership() {
       <div className="pagehead">
         <div className="kicker">Support young voices</div>
         <h1>Become a member — ₹200 a year</h1>
-        <p>Voices of Young Policymakers is independent and run by students. Membership keeps the platform running.</p>
+        <p>Voices of Young Policy Makers India is independent and run by students. Membership keeps the platform running.</p>
       </div>
       <h2>What you get</h2>
       <ul>

@@ -16,7 +16,7 @@ export default async function Home() {
           <div className="kicker">Launching soon</div>
           <h1 className="serif" style={{ fontSize: 40, margin: '10px 0 14px' }}>India&apos;s policies, argued by the people who&apos;ll live with them.</h1>
           <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--text)', margin: '0 0 24px' }}>
-            Voices of Young Policymakers publishes opinion and analysis on politics and policy from writers aged 30 and under. Our first pieces are being edited now.
+            Voices of Young Policy Makers India publishes opinion and analysis on politics and policy from writers aged 30 and under. Our first pieces are being edited now.
           </p>
           <Link href="/submit" className="btn btn-accent">Be one of our first writers</Link>
         </section>

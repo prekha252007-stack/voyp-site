@@ -46,7 +46,7 @@ export async function POST(req) {
   const errors = [];
   if (!name) errors.push('Please enter your name.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address.');
-  if (!age || age < 1 || age > MAX_AGE) errors.push(`Voices of Young Policymakers publishes writers aged ${MAX_AGE} or under.`);
+  if (!age || age < 1 || age > MAX_AGE) errors.push(`Voices of Young Policy Makers India publishes writers aged ${MAX_AGE} or under.`);
   if (!title) errors.push('Please add a title.');
   if (!SECTIONS.some((s) => s.slug === section)) errors.push('Please choose a section.');
   const words = wordCount(content);
@@ -113,7 +113,7 @@ export async function POST(req) {
     to: email,
     subject: `We received "${title}"`,
     replyTo: EDITOR_EMAIL(),
-    text: `Hi ${name},\n\nThank you for submitting "${title}". Our editors will read it and get back to you.\n\nTrack its status and message the editors here (keep this link private):\n${statusLink}\n\n— Editorial team, Voices of Young Policymakers`,
+    text: `Hi ${name},\n\nThank you for submitting "${title}". Our editors will read it and get back to you.\n\nTrack its status and message the editors here (keep this link private):\n${statusLink}\n\n— Editorial team, Voices of Young Policy Makers India`,
   });
   await sendMail({
     to: EDITOR_EMAIL(),
