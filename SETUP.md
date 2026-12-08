@@ -53,7 +53,6 @@ Gmail can send about 500 emails a day, which is plenty to start.
 | `SMTP_USER` | voicesofyoungpolicymakersindia@gmail.com |
 | `SMTP_PASS` | the 16-letter app password from step 2 |
 | `NEXT_PUBLIC_SITE_URL` | for now, leave empty; you'll set it in step 6 |
-| `NEXT_PUBLIC_RAZORPAY_URL` | leave empty until Razorpay is set up |
 
 4. Press **Deploy**. After ~2 minutes you get a free address like `voyp-site.vercel.app`. The site is live.
 
@@ -85,7 +84,6 @@ Gmail can send about 500 emails a day, which is plenty to start.
 - **Fix a typo after publishing:** open it in `/admin`, edit, **Save changes**. The live page updates within a minute.
 - **Writer's name/bio:** edit them on any of their pieces in `/admin`.
 - **Newsletter:** Subscribers → Download CSV → import into MailerLite (free) to send the weekly brief.
-- **Membership:** create a Razorpay Payment Page for ₹200, put its link in `NEXT_PUBLIC_RAZORPAY_URL`, redeploy.
 
 ## Writing format (for editors)
 

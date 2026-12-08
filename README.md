@@ -6,7 +6,7 @@ News-style publishing platform for writers aged 30 and under.
 
 ## What's inside
 
-- **Public site:** homepage (lead story, latest, section rows, opinion band), section pages, article pages with share buttons, writer profiles and directory, about/guidelines/privacy/membership pages, sitemap.
+- **Public site:** homepage (lead story, latest, section rows, opinion band), section pages, article pages with share buttons, writer profiles and directory, about/guidelines/privacy pages, sitemap.
 - **Submissions** (`/submit`): age ≤ 30 check, 300–2000 words, up to 2 images (resized in the browser, checked on the server), image credit and rights confirmation, declaration, spam honeypot, 3-per-day limit.
 - **Writer status page** (`/status?id=…&t=…`): private link emailed to the writer; shows status and the conversation, and lets them reply.
 - **Editor dashboard** (`/admin`, password): tabs by status, writer-replied flag, message writer (emailed), change status, edit piece and writer profile, publish/unpublish, lead story, delete, subscriber list + CSV.

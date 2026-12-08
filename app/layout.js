@@ -28,9 +28,8 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <span className="date">{todayLong()}</span>
             <nav aria-label="Account">
-              <Link href="/submit" style={{ fontWeight: 600 }}>Write for VoYP</Link>
               <Link href="/admin">Editors</Link>
-              <Link href="/membership" className="btn btn-accent btn-sm">Become a member · ₹200/yr</Link>
+              <Link href="/submit" className="btn btn-accent btn-sm">Write for us</Link>
             </nav>
           </div>
         </div>
@@ -66,7 +65,6 @@ export default function RootLayout({ children }) {
               <div>
                 <span>ABOUT</span>
                 <Link href="/about">About us</Link>
-                <Link href="/membership">Membership</Link>
                 <Link href="/about#contact">Contact</Link>
               </div>
               <div>
