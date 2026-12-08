@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { sendMail } from '@/lib/mail';
 import { SECTIONS, MAX_AGE, MIN_WORDS, MAX_WORDS, MAX_IMAGES, MAX_IMAGE_BYTES, siteUrl, EDITOR_EMAIL } from '@/lib/config';
 import { slugify, wordCount } from '@/lib/util';
+import { toStoredContent } from '@/lib/richtext';
 
 export const runtime = 'nodejs';
 
@@ -38,7 +39,8 @@ export async function POST(req) {
   const title = str(fd.get('title'), 160);
   const dek = str(fd.get('dek'), 240);
   const section = str(fd.get('section'), 40);
-  const content = str(fd.get('content'), 30000);
+  // The editor sends HTML; keep only safe formatting. Plain text still works too.
+  const content = toStoredContent(str(fd.get('content'), 200000));
   const note = str(fd.get('note'), 2000);
   const credit = str(fd.get('credit'), 160);
   const files = fd.getAll('images').filter((f) => f && typeof f === 'object' && f.size > 0);

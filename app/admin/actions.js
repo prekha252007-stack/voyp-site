@@ -8,6 +8,7 @@ import { sendMail } from '@/lib/mail';
 import { checkPassword, makeSessionValue, requireAdmin, SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/auth';
 import { SECTIONS, STATUS_LABELS, siteUrl, EDITOR_EMAIL } from '@/lib/config';
 import { slugify } from '@/lib/util';
+import { toStoredContent } from '@/lib/richtext';
 
 const s = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -84,7 +85,8 @@ export async function saveEdits(formData) {
     title: s(formData.get('title'), 160) || p.title,
     dek: s(formData.get('dek'), 240) || null,
     section: SECTIONS.some((x) => x.slug === section) ? section : p.section,
-    content: s(formData.get('content'), 30000) || p.content,
+    // Editor HTML is cleaned before saving; if anything goes wrong the existing text is kept.
+    content: toStoredContent(s(formData.get('content'), 200000)) || p.content,
     image_credit: s(formData.get('image_credit'), 160) || null,
   };
   await db().from('pieces').update(update).eq('id', id);

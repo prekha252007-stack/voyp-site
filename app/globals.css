@@ -17,7 +17,7 @@ a:hover { color: var(--accent); }
 img { max-width: 100%; display: block; }
 button, input, select, textarea { font: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; border: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Top bar + masthead + nav */
 .topbar { border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
@@ -223,3 +223,40 @@ table.list th { font-size: 12px; text-transform: uppercase; letter-spacing: .6px
 }
 /* Section menu: scrolls sideways on phones, no visible bar */
 .mainnav .wrap::-webkit-scrollbar { display: none; }
+
+/* Long links and words wrap instead of stretching the page */
+.prose, .msg .b, .panel, .box, .bio, .static, .article-head { overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+.prose a { overflow-wrap: anywhere; }
+
+/* Rich text editor */
+.rt { border: 1px solid #bdb7ac; border-radius: 6px; background: #fff; }
+.rt:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rt-toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 8px; border-bottom: 1px solid var(--rule); background: #faf9f6; border-radius: 6px 6px 0 0; }
+.rt-group { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.rt-group + .rt-group { padding-left: 10px; border-left: 1px solid var(--rule); }
+.rt-btn { min-width: 36px; height: 36px; padding: 0 9px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink); font-size: 14px; cursor: pointer; white-space: nowrap; }
+.rt-btn:hover { background: #efece5; }
+.rt-btn.on { background: var(--ink); color: #fff; }
+.rt-btn[disabled] { opacity: .35; cursor: default; }
+.rt-toolbar select { width: auto; height: 36px; padding: 0 8px; font-size: 14px; border-radius: 4px; }
+.rt-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #bdb7ac; cursor: pointer; padding: 0; font-size: 12px; font-weight: 700; background: #fff; color: var(--ink); }
+.rt-swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+.rt-box .rt-content { padding: 16px 18px; font-size: 18px; line-height: 1.65; outline: none; }
+.rt-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: #9a958c; float: left; height: 0; pointer-events: none; }
+.rt-loading { padding: 16px 18px; color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin: 1.6em 0; }
+.prose sup { font-size: .65em; line-height: 0; }
+.prose ol li, .prose ul li { margin-bottom: .35em; }
+.prose li p { margin: 0; }
+.prose blockquote { color: #333; }
+@media (max-width: 720px) {
+  .rt-group + .rt-group { padding-left: 0; border-left: 0; }
+  .rt-box .rt-content { padding: 14px; font-size: 17px; }
+}
+@media (max-width: 720px) {
+  /* On phones the toolbar is one row you can swipe sideways, so it doesn't cover the text */
+  .rt-toolbar { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .rt-toolbar::-webkit-scrollbar { display: none; }
+  .rt-group { flex-wrap: nowrap; }
+  .rt-group + .rt-group { padding-left: 6px; border-left: 1px solid var(--rule); }
+}

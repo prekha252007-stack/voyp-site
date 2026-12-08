@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
+import ArticleBody from '@/components/ArticleBody';
 import { getArticle } from '@/lib/db';
 import { sectionName, siteUrl, SITE_NAME } from '@/lib/config';
 import { formatDate, readMinutes, initials, excerpt } from '@/lib/util';
@@ -49,9 +49,7 @@ export default async function ArticlePage({ params }) {
           </figure>
         )}
 
-        <div className="prose">
-          <ReactMarkdown skipHtml>{p.content}</ReactMarkdown>
-        </div>
+        <ArticleBody content={p.content} />
 
         {p.images?.[1] && (
           <figure style={{ margin: '24px 0' }}>

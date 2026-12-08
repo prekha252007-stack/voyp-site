@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { MAX_AGE, MIN_WORDS, MAX_WORDS, MAX_IMAGES } from '@/lib/config';
+import RichEditor from '@/components/RichEditor';
 
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_ORIGINAL_MB = 15;
@@ -77,6 +78,11 @@ export default function SubmitForm({ sections }) {
   async function onSubmit(e) {
     e.preventDefault();
     setErrors([]);
+    if (words < MIN_WORDS || words > MAX_WORDS) {
+      setErrors([`Your piece should be ${MIN_WORDS}–${MAX_WORDS} words (it is ${words}).`]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const form = e.currentTarget;
     const fd = new FormData(form);
     fd.delete('pick');
@@ -160,10 +166,10 @@ export default function SubmitForm({ sections }) {
         </select>
       </div>
       <div className="field">
-        <label htmlFor="content">Your piece * ({MIN_WORDS}–{MAX_WORDS} words)</label>
-        <textarea id="content" name="content" rows={18} required value={content} onChange={(e) => setContent(e.target.value)} />
+        <label id="content-label">Your piece * ({MIN_WORDS}–{MAX_WORDS} words)</label>
+        <RichEditor name="content" placeholder="Write or paste your piece here. Use the toolbar for headings, quotes, lists, links and citations." onChange={({ text }) => setContent(text)} />
         <small style={{ color: words && (words < MIN_WORDS || words > MAX_WORDS) ? '#c62828' : undefined }}>
-          {words} words. Leave a blank line between paragraphs. Add links to your sources (laws, judgments, reports, data) at the end.
+          {words} words. Use <strong>[1] Cite</strong> to add a numbered source (law, judgment, report or data) — it goes into a References list at the end automatically.
         </small>
       </div>
 

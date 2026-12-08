@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
+import ArticleBody from '@/components/ArticleBody';
+import RichEditor from '@/components/RichEditor';
+import { toEditorHtml } from '@/lib/richtext';
 import { requireAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { SECTIONS, STATUS_LABELS, sectionName } from '@/lib/config';
@@ -109,9 +111,9 @@ export default async function AdminPiece({ params, searchParams }) {
               </select>
             </div>
             <div className="field">
-              <label htmlFor="content">Text</label>
-              <textarea id="content" name="content" rows={22} defaultValue={p.content} />
-              <small>Blank line = new paragraph. **bold**, *italic*, [link text](https://…), ## Subheading</small>
+              <label id="content-label">Text</label>
+              <RichEditor name="content" initialHtml={toEditorHtml(p.content)} minHeight={420} />
+              <small>Use the toolbar for headings, fonts, sizes, colours, quotes, lists, links and citations. Press Save changes when done.</small>
             </div>
             <div className="field"><label htmlFor="image_credit">Image credit</label><input id="image_credit" name="image_credit" type="text" defaultValue={p.image_credit || ''} /></div>
             <h3 style={{ margin: '24px 0 12px', fontSize: 16 }}>Writer&apos;s public profile</h3>
@@ -127,7 +129,7 @@ export default async function AdminPiece({ params, searchParams }) {
         <div className="panel">
           <h2>Preview</h2>
           {p.dek && <p style={{ fontSize: 18, color: 'var(--text)' }}>{p.dek}</p>}
-          <div className="prose"><ReactMarkdown skipHtml>{p.content}</ReactMarkdown></div>
+          <ArticleBody content={p.content} />
         </div>
 
         <div className="panel" style={{ borderColor: '#f3c2bd' }}>
