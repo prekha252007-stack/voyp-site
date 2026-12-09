@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Avatar from '@/components/Avatar';
 import Link from 'next/link';
 import ArticleBody from '@/components/ArticleBody';
 import { getArticle } from '@/lib/db';
@@ -66,7 +67,7 @@ export default async function ArticlePage({ params }) {
         </div>
 
         <div className="bio">
-          <div className="avatar lg">{initials(p.writer?.name)}</div>
+          <Avatar name={p.writer?.name} src={p.writer?.photo_url} size="lg" />
           <div>
             <Link href={`/writers/${p.writer?.slug}`} style={{ fontWeight: 600, fontSize: 17 }}>{p.writer?.name}</Link>
             {p.writer?.city && <span className="meta"> · {p.writer.city}</span>}

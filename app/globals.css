@@ -260,3 +260,9 @@ table.list th { font-size: 12px; text-transform: uppercase; letter-spacing: .6px
   .rt-group { flex-wrap: nowrap; }
   .rt-group + .rt-group { padding-left: 6px; border-left: 1px solid var(--rule); }
 }
+
+/* Sign in with Google button */
+.google-btn { width: 100%; gap: 12px; font-size: 16px; min-height: 48px; border-color: #c9c4ba; }
+.google-btn:hover { background: #f7f6f2; color: var(--ink); }
+/* Profile photos */
+img.avatar { object-fit: cover; padding: 0; background: var(--ph); }

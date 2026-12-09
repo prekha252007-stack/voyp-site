@@ -1,8 +1,25 @@
 import Link from 'next/link';
+import { db } from '@/lib/db';
+import Avatar from '@/components/Avatar';
 
+export const revalidate = 300;
 export const metadata = { title: 'About us' };
 
-export default function About() {
+/** Editors who chose to appear publicly (from "My profile"). Empty until the Profiles SQL step is done. */
+async function getTeam() {
+  const d = db();
+  if (!d) return { owner: null, editors: [] };
+  const { data, error } = await d.from('editors').select('email,name,title,bio,photo_url,show_public').order('created_at');
+  if (error || !data) return { owner: null, editors: [] };
+  const ownerEmail = String(process.env.OWNER_EMAIL || process.env.EDITOR_EMAIL || '').toLowerCase();
+  return {
+    owner: data.find((e) => e.email === ownerEmail) || null,
+    editors: data.filter((e) => e.email !== ownerEmail && e.show_public && (e.name || e.bio || e.photo_url)),
+  };
+}
+
+export default async function About() {
+  const { owner, editors } = await getTeam();
   const email = process.env.EDITOR_EMAIL || 'voicesofyoungpolicymakersindia@gmail.com';
   return (
     <main className="page wrap narrow static">
@@ -39,7 +56,7 @@ export default function About() {
 
       <h2>Who we are</h2>
       <div className="bio" style={{ borderTop: 0, paddingTop: 0, marginTop: 8 }}>
-        <div className="avatar lg">RP</div>
+        <Avatar name="Rekha P" src={owner?.photo_url} size="lg" />
         <div>
           <strong style={{ fontSize: 18 }}>Rekha P</strong>
           <span className="meta"> · Founder</span>
@@ -52,6 +69,22 @@ export default function About() {
           </p>
         </div>
       </div>
+
+      {editors.length > 0 && (
+        <>
+          <h2>Editorial team</h2>
+          {editors.map((e) => (
+            <div key={e.email} className="bio" style={{ borderTop: 0, paddingTop: 0, marginTop: 16 }}>
+              <Avatar name={e.name} src={e.photo_url} size="lg" />
+              <div>
+                <strong style={{ fontSize: 18 }}>{e.name}</strong>
+                {e.title && <span className="meta"> · {e.title}</span>}
+                {e.bio && <p>{e.bio}</p>}
+              </div>
+            </div>
+          ))}
+        </>
+      )}
 
       <h2>How we work</h2>
       <p>

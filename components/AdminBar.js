@@ -16,6 +16,7 @@ export default function AdminBar({ session }) {
         </div>
         <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
           <Link href="/admin">Submissions</Link>
+          <Link href="/admin/profile">My profile</Link>
           {isOwner && <Link href="/admin/subscribers">Subscribers</Link>}
           {isOwner && <Link href="/admin/team">Team</Link>}
           <form action={logout}><button className="btn btn-sm btn-ghost" style={{ color: '#fff' }}>Sign out</button></form>

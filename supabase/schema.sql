@@ -64,3 +64,10 @@ create table if not exists editors (
   created_at timestamptz not null default now()
 );
 alter table editors enable row level security;
+
+-- Profiles: photos and short bios for writers and editors.
+alter table writers add column if not exists photo_url text;
+alter table editors add column if not exists title text;
+alter table editors add column if not exists bio text;
+alter table editors add column if not exists photo_url text;
+alter table editors add column if not exists show_public boolean not null default true;

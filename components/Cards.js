@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Avatar from '@/components/Avatar';
 import { sectionName } from '@/lib/config';
 import { initials, timeAgo, excerpt, readMinutes } from '@/lib/util';
 
@@ -53,7 +54,7 @@ export function OpinionCard({ p }) {
   return (
     <Link href={`/article/${p.slug}`} className="ocard">
       <div className="who">
-        <div className="avatar">{initials(p.writer?.name)}</div>
+        <Avatar name={p.writer?.name} src={p.writer?.photo_url} />
         <div>
           <div className="n">{p.writer?.name}</div>
           <div className="c">{p.writer?.city || 'Contributor'}</div>

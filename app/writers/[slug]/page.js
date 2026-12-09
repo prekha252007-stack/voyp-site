@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Avatar from '@/components/Avatar';
 import { getWriter } from '@/lib/db';
 import { initials } from '@/lib/util';
 import { Card } from '@/components/Cards';
@@ -20,7 +21,7 @@ export default async function WriterPage({ params }) {
   return (
     <main className="page wrap">
       <div className="pagehead" style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-        <div className="avatar lg">{initials(w.name)}</div>
+        <Avatar name={w.name} src={w.photo_url} size="lg" />
         <div style={{ flex: '1 1 300px' }}>
           <h1 style={{ marginBottom: 4 }}>{w.name}</h1>
           {w.city && <div className="meta">{w.city}</div>}

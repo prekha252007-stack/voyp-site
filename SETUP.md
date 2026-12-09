@@ -97,6 +97,29 @@ Then, signed in as the owner, open **/admin/team** to add or remove editors.
 - Everyone signs in at **/admin/login** with their email and gets a one-time link (15 min).
 - `ADMIN_PASSWORD` still works as the **owner's** backup sign-in.
 
+## Profiles (photos and bios)
+
+Run once in Supabase → SQL Editor (safe to run again):
+
+```sql
+alter table writers add column if not exists photo_url text;
+alter table editors add column if not exists title text;
+alter table editors add column if not exists bio text;
+alter table editors add column if not exists photo_url text;
+alter table editors add column if not exists show_public boolean not null default true;
+```
+
+- Writers edit their photo, city and bio from the private link in their email.
+- Editors and the owner use **My profile** in the dashboard; editors can appear under "Editorial team" on the About page.
+
+## Sign in with Google
+
+1. console.cloud.google.com → create a project → **APIs & Services → OAuth consent screen**: External, app name, support email, add your domain; publish the app.
+2. **Credentials → Create credentials → OAuth client ID → Web application**.
+   Authorized redirect URI: `https://www.voicesofyoungpolicymakersindia.org/api/auth/google/callback`
+3. In Vercel add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then Redeploy.
+4. The login page then shows **Sign in with Google**. Only the owner email and editors on the Team page get in.
+
 ## Day-to-day
 
 - **New submission?** You get an email. Open `/admin`, read, message the writer, publish.

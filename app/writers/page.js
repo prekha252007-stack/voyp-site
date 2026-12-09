@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Avatar from '@/components/Avatar';
 import { getWriters } from '@/lib/db';
 import { initials } from '@/lib/util';
 
@@ -18,7 +19,7 @@ export default async function WritersPage() {
           {writers.map((w) => (
             <Link key={w.id} href={`/writers/${w.slug}`} className="ocard" style={{ border: '1px solid var(--rule)' }}>
               <div className="who">
-                <div className="avatar">{initials(w.name)}</div>
+                <Avatar name={w.name} src={w.photo_url} />
                 <div>
                   <div className="n">{w.name}</div>
                   <div className="c">{w.city || 'Contributor'} · {w.count} {w.count === 1 ? 'piece' : 'pieces'}</div>
