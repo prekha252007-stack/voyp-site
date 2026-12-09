@@ -77,6 +77,26 @@ Gmail can send about 500 emails a day, which is plenty to start.
 5. Subscribe to the newsletter on the homepage → check it appears under **Subscribers**.
 6. Delete the test piece (type DELETE).
 
+## Team (editor accounts)
+
+Run this once in Supabase → SQL Editor:
+
+```sql
+create table if not exists editors (
+  email text primary key,
+  name text,
+  created_at timestamptz not null default now()
+);
+alter table editors enable row level security;
+```
+
+Then, signed in as the owner, open **/admin/team** to add or remove editors.
+
+- **Owner** = the email in `OWNER_EMAIL` (or `EDITOR_EMAIL` if not set): full access, including subscribers, team and delete.
+- **Editors**: review, edit, message writers, publish. No subscribers, team or delete.
+- Everyone signs in at **/admin/login** with their email and gets a one-time link (15 min).
+- `ADMIN_PASSWORD` still works as the **owner's** backup sign-in.
+
 ## Day-to-day
 
 - **New submission?** You get an email. Open `/admin`, read, message the writer, publish.

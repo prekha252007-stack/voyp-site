@@ -1,4 +1,4 @@
-import { requireAdmin } from '@/lib/auth';
+import { requireOwner } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { formatDate } from '@/lib/util';
 import AdminBar from '@/components/AdminBar';
@@ -7,13 +7,13 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Subscribers', robots: { index: false } };
 
 export default async function Subscribers() {
-  await requireAdmin();
+  const session = await requireOwner();
   const d = db();
   const { data } = d ? await d.from('subscribers').select('*').order('created_at', { ascending: false }) : { data: [] };
   const list = data || [];
   return (
     <>
-      <AdminBar />
+      <AdminBar session={session} />
       <main className="page wrap">
         <div className="pagehead">
           <h1>Newsletter subscribers</h1>

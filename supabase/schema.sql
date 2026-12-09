@@ -56,3 +56,11 @@ alter table subscribers enable row level security;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('images', 'images', true, 2097152, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do nothing;
+
+-- Team: editors who can sign in to the dashboard (the owner is set by OWNER_EMAIL / EDITOR_EMAIL).
+create table if not exists editors (
+  email text primary key,
+  name text,
+  created_at timestamptz not null default now()
+);
+alter table editors enable row level security;

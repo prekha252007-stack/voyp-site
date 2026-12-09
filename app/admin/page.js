@@ -19,8 +19,8 @@ const TABS = [
 ];
 
 export default async function AdminHome({ searchParams }) {
-  await requireAdmin();
-  const { tab = 'open', deleted } = await searchParams;
+  const session = await requireAdmin();
+  const { tab = 'open', deleted, denied } = await searchParams;
   const d = db();
 
   let rows = [];
@@ -41,11 +41,12 @@ export default async function AdminHome({ searchParams }) {
 
   return (
     <>
-      <AdminBar />
+      <AdminBar session={session} />
       <main className="page wrap">
         <div className="pagehead"><h1>Submissions</h1></div>
         {!d && <div className="error">The database isn&apos;t connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel.</div>}
         {deleted && <div className="notice">Submission deleted.</div>}
+        {denied && <div className="error">That page is only available to the owner account.</div>}
         <div className="tabs">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/admin?tab=${k}`} className={tab === k ? 'on' : ''}>{label}</Link>

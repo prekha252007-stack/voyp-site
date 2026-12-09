@@ -5,25 +5,72 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { sendMail } from '@/lib/mail';
-import { checkPassword, makeSessionValue, requireAdmin, SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/auth';
-import { SECTIONS, STATUS_LABELS, siteUrl, EDITOR_EMAIL } from '@/lib/config';
+import {
+  checkPassword, requireAdmin, requireOwner, roleFor, makeLoginToken, setSession, ownerEmail, SESSION_COOKIE,
+} from '@/lib/auth';
+import { SECTIONS, STATUS_LABELS, siteUrl, EDITOR_EMAIL, SITE_NAME } from '@/lib/config';
 import { slugify } from '@/lib/util';
 import { toStoredContent } from '@/lib/richtext';
 
 const s = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Step 1 of signing in: email a one-time link, but only to the owner or a team member.
+ *  The reply is the same either way, so nobody can find out who is on the team. */
+export async function sendLoginLink(_prev, formData) {
+  const email = s(formData.get('email'), 120).toLowerCase();
+  if (!EMAIL_RE.test(email)) return { error: 'Please enter a valid email address.' };
+  const role = await roleFor(email);
+  if (role) {
+    const link = siteUrl(`/admin/auth?t=${encodeURIComponent(makeLoginToken(email))}`);
+    await sendMail({
+      to: email,
+      subject: 'Your sign-in link',
+      text: `Tap this link to sign in to the ${SITE_NAME} editor dashboard:\n\n${link}\n\nThe link works for 15 minutes. If you didn't ask for it, ignore this email.`,
+    });
+  } else {
+    await new Promise((r) => setTimeout(r, 700)); // same timing either way
+  }
+  return { sent: true, email };
+}
+
+/** Owner's backup: sign in with ADMIN_PASSWORD (for when email isn't working). */
 export async function login(_prev, formData) {
   await new Promise((r) => setTimeout(r, 600)); // slow down guessing
-  if (!checkPassword(s(formData.get('password'), 200))) return { error: 'Wrong password.' };
-  (await cookies()).set(SESSION_COOKIE, makeSessionValue(), {
-    httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: SESSION_MAX_AGE,
-  });
+  if (!checkPassword(s(formData.get('password'), 200)) || !ownerEmail()) return { error: 'Wrong password.' };
+  await setSession(ownerEmail());
   redirect('/admin');
 }
 
 export async function logout() {
   (await cookies()).delete(SESSION_COOKIE);
   redirect('/admin/login');
+}
+
+/** Team (owner only): add or remove editors. */
+export async function addEditor(formData) {
+  await requireOwner();
+  const email = s(formData.get('email'), 120).toLowerCase();
+  const name = s(formData.get('name'), 80);
+  if (!EMAIL_RE.test(email)) redirect('/admin/team?error=email');
+  if (email === ownerEmail()) redirect('/admin/team?error=owner');
+  const { error } = await db().from('editors').upsert({ email, name: name || null }, { onConflict: 'email' });
+  if (error) redirect('/admin/team?error=db');
+  await sendMail({
+    to: email,
+    subject: `You've been added as an editor`,
+    text: `Hi${name ? ' ' + name : ''},\n\nYou've been added as an editor on ${SITE_NAME}.\n\nTo sign in, open ${siteUrl('/admin/login')} and enter this email address (${email}). We'll email you a sign-in link.\n\n— ${SITE_NAME}`,
+  });
+  revalidatePath('/admin/team');
+  redirect('/admin/team?added=1');
+}
+
+export async function removeEditor(formData) {
+  await requireOwner();
+  const email = s(formData.get('email'), 120).toLowerCase();
+  await db().from('editors').delete().eq('email', email);
+  revalidatePath('/admin/team');
+  redirect('/admin/team?removed=1');
 }
 
 function refreshPublic(slug, writerSlug) {
@@ -141,7 +188,7 @@ export async function makeLead(formData) {
 }
 
 export async function removePiece(formData) {
-  await requireAdmin();
+  await requireOwner();
   const id = s(formData.get('id'), 40);
   if (s(formData.get('confirm'), 10) !== 'DELETE') redirect(`/admin/${id}?confirm=1`);
   const p = await loadPiece(id);

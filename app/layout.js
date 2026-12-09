@@ -28,7 +28,6 @@ export default function RootLayout({ children }) {
           <div className="wrap">
             <span className="date">{todayLong()}</span>
             <nav aria-label="Account">
-              <Link href="/admin">Editors</Link>
               <Link href="/submit" className="btn btn-accent btn-sm">Write for us</Link>
             </nav>
           </div>

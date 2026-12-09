@@ -15,7 +15,8 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Submission', robots: { index: false } };
 
 export default async function AdminPiece({ params, searchParams }) {
-  await requireAdmin();
+  const session = await requireAdmin();
+  const isOwner = session.role === 'owner';
   const { id } = await params;
   const sp = await searchParams;
   const d = db();
@@ -32,7 +33,7 @@ export default async function AdminPiece({ params, searchParams }) {
 
   return (
     <>
-      <AdminBar />
+      <AdminBar session={session} />
       <main className="page wrap">
         <p><Link href="/admin" className="meta">← All submissions</Link></p>
         {banner && <div className="notice">{banner}</div>}
@@ -132,15 +133,17 @@ export default async function AdminPiece({ params, searchParams }) {
           <ArticleBody content={p.content} />
         </div>
 
-        <div className="panel" style={{ borderColor: '#f3c2bd' }}>
-          <h2>Delete submission</h2>
-          <form action={removePiece} className="inline-form">
-            <input type="hidden" name="id" value={p.id} />
-            <label htmlFor="confirm" className="sr">Type DELETE to confirm</label>
-            <input id="confirm" name="confirm" type="text" placeholder="Type DELETE" style={{ maxWidth: 200 }} />
-            <button className="btn btn-light" style={{ color: '#8e1c1c' }}>Delete permanently</button>
-          </form>
-        </div>
+        {isOwner && (
+          <div className="panel" style={{ borderColor: '#f3c2bd' }}>
+            <h2>Delete submission</h2>
+            <form action={removePiece} className="inline-form">
+              <input type="hidden" name="id" value={p.id} />
+              <label htmlFor="confirm" className="sr">Type DELETE to confirm</label>
+              <input id="confirm" name="confirm" type="text" placeholder="Type DELETE" style={{ maxWidth: 200 }} />
+              <button className="btn btn-light" style={{ color: '#8e1c1c' }}>Delete permanently</button>
+            </form>
+          </div>
+        )}
       </main>
     </>
   );
